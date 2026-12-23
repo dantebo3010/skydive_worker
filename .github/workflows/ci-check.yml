@@ -1,0 +1,10 @@
+name: ci-check
+"on":
+  push:
+    branches: [ci-check]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -B -m unittest -v test_schedules.ScheduleTests
